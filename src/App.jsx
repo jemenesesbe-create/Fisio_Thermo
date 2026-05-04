@@ -3,12 +3,72 @@ import "./App.css";
 
 const casos = [
   {
+    id: "caminar_bus",
+    nombre: "Caminar rápido para alcanzar un bus",
+    enunciado: "Una persona camina rápidamente para alcanzar un bus. Después de unos minutos aumenta su temperatura corporal, empieza a sudar y siente fatiga.",
+    sistemaKeywords: ["cuerpo", "persona", "paciente"],
+    tipoEnergia: "eficiencia",
+    ecuacion: "η = W/E",
+    opcionesQuePasa: ["La energía se transforma en trabajo y calor", "No hay gasto energético", "Solo hay calor sin movimiento"],
+    opcionesFlujo: ["Energía metabólica → movimiento + calor", "Calor externo → cuerpo", "Energía potencial → reposo"],
+    opcionesEnergia: ["Eficiencia", "Calor por compresa", "Trabajo respiratorio"],
+    opcionesEcuacion: ["η = W/E", "Q = m·c·ΔT", "W = P·ΔV"],
+    correctas: [0, 0, 0, 0],
+    datos: [
+      { key: "W", label: "Trabajo útil estimado (kJ)", default: 90 },
+      { key: "E", label: "Energía metabólica total (kJ)", default: 250 }
+    ],
+    calcular: (d) => (d.W / d.E) * 100,
+    unidad: "%",
+    interp: ["eficiencia", "energía", "trabajo", "calor"],
+    decision: ["fatiga", "descanso", "hidratación", "intensidad", "temperatura", "seguridad"]
+  },
+  {
+    id: "mochila",
+    nombre: "Caminar con mochila pesada",
+    enunciado: "Una persona camina con una mochila pesada. Siente mayor esfuerzo, fatiga y aumento de temperatura corporal.",
+    sistemaKeywords: ["cuerpo", "persona", "paciente"],
+    tipoEnergia: "trabajo adicional",
+    ecuacion: "W = F·d",
+    opcionesQuePasa: ["Aumenta la demanda mecánica", "No cambia el gasto energético", "Solo cambia la temperatura externa"],
+    opcionesFlujo: ["Energía química → trabajo adicional + calor", "Calor externo → mochila", "No hay flujo de energía"],
+    opcionesEnergia: ["Trabajo mecánico", "Calor por crioterapia", "Reposo"],
+    opcionesEcuacion: ["W = F·d", "Q = m·c·ΔT", "W ≈ 0"],
+    correctas: [0, 0, 0, 0],
+    datos: [
+      { key: "F", label: "Fuerza adicional estimada (N)", default: 80 },
+      { key: "d", label: "Distancia recorrida (m)", default: 20 }
+    ],
+    calcular: (d) => d.F * d.d,
+    unidad: "J",
+    interp: ["trabajo", "fuerza", "desplazamiento", "fatiga"],
+    decision: ["carga", "pausas", "postura", "fatiga", "dolor", "seguridad"]
+  },
+  {
+    id: "digestion_reposo",
+    nombre: "Reposo después de comida abundante",
+    enunciado: "Una persona acaba de comer una comida abundante y permanece sentada. Aunque no se mueve, su cuerpo usa energía en digestión, regulación y mantenimiento de funciones vitales.",
+    sistemaKeywords: ["cuerpo", "persona", "paciente"],
+    tipoEnergia: "metabolismo en reposo",
+    ecuacion: "ΔU ≈ E",
+    opcionesQuePasa: ["Hay gasto energético sin movimiento visible", "No hay gasto energético", "Hay trabajo vertical"],
+    opcionesFlujo: ["Energía química → funciones internas + calor", "Energía potencial → movimiento", "Calor externo → hielo"],
+    opcionesEnergia: ["Energía química/metabólica", "Trabajo vertical", "Crioterapia"],
+    opcionesEcuacion: ["ΔU ≈ E", "W = m·g·h", "Q = m·c·ΔT"],
+    correctas: [0, 0, 0, 0],
+    datos: [
+      { key: "E", label: "Energía metabólica estimada (kJ)", default: 60 }
+    ],
+    calcular: (d) => d.E,
+    unidad: "kJ",
+    interp: ["energía", "metabolismo", "calor", "reposo"],
+    decision: ["reposo", "síntomas", "tolerancia", "hidratación", "seguridad", "observación"]
+  },
+  {
     id: "compresa",
-    nombre: "Compresa caliente",
+    nombre: "Termoterapia: compresa caliente",
     enunciado: "Se aplica una compresa caliente sobre la rodilla. La compresa pasa de 60 °C a 45 °C.",
     sistemaKeywords: ["compresa"],
-    correctaQuePasa: "pierde calor",
-    correctaFlujo: "sale energía",
     tipoEnergia: "calor",
     ecuacion: "Q = m·c·ΔT",
     opcionesQuePasa: ["Gana energía", "Pierde calor", "No cambia"],
@@ -31,8 +91,6 @@ const casos = [
     nombre: "Crioterapia",
     enunciado: "Un paquete frío sobre un tobillo inflamado pasa de 5 °C a 18 °C.",
     sistemaKeywords: ["paquete", "frío"],
-    correctaQuePasa: "gana calor",
-    correctaFlujo: "entra energía",
     tipoEnergia: "calor",
     ecuacion: "Q = m·c·ΔT",
     opcionesQuePasa: ["Gana calor", "Pierde calor", "Hace trabajo"],
@@ -51,35 +109,96 @@ const casos = [
     decision: ["tiempo", "piel", "dolor", "inflamación", "retirar", "vigilar"]
   },
   {
-    id: "bicicleta",
-    nombre: "Bicicleta estática",
-    enunciado: "El cuerpo dispone de 120 kJ de energía metabólica y 30 kJ se convierten en trabajo útil.",
-    sistemaKeywords: ["cuerpo", "paciente"],
-    correctaQuePasa: "transforma energía",
-    correctaFlujo: "trabajo y calor",
-    tipoEnergia: "eficiencia",
-    ecuacion: "η = W/E",
-    opcionesQuePasa: ["Se transforma energía", "No hay energía", "Solo hay calor"],
-    opcionesFlujo: ["Solo trabajo", "Trabajo y calor", "Solo calor"],
-    opcionesEnergia: ["Calor", "Eficiencia", "Trabajo vertical"],
-    opcionesEcuacion: ["Q = m·c·ΔT", "η = W/E", "W = m·g·h"],
-    correctas: [0, 1, 1, 1],
+    id: "fiebre",
+    nombre: "Fiebre",
+    enunciado: "Una persona presenta fiebre: alta temperatura sin ejercicio y alto gasto energético.",
+    sistemaKeywords: ["cuerpo", "persona", "paciente"],
+    tipoEnergia: "energía térmica/metabólica",
+    ecuacion: "Q = m·c·ΔT",
+    opcionesQuePasa: ["Aumenta la temperatura corporal", "No hay gasto energético", "Hay trabajo vertical"],
+    opcionesFlujo: ["Energía metabólica → calor", "Energía potencial → movimiento", "Hielo → cuerpo"],
+    opcionesEnergia: ["Calor", "Trabajo vertical", "Eficiencia"],
+    opcionesEcuacion: ["Q = m·c·ΔT", "W = m·g·h", "η = W/E"],
+    correctas: [0, 0, 0, 0],
     datos: [
-      { key: "W", label: "Trabajo útil (kJ)", default: 30 },
-      { key: "E", label: "Energía total (kJ)", default: 120 }
+      { key: "m", label: "Masa corporal aproximada (kg)", default: 70 },
+      { key: "c", label: "Calor específico corporal aproximado (J/kg°C)", default: 3500 },
+      { key: "dT", label: "Aumento de temperatura (°C)", default: 1.5 }
     ],
-    calcular: (d) => (d.W / d.E) * 100,
-    unidad: "%",
-    interp: ["eficiencia", "trabajo", "energía", "calor"],
-    decision: ["fatiga", "intensidad", "descanso", "tiempo", "progresión", "carga"]
+    calcular: (d) => d.m * d.c * d.dT,
+    unidad: "J",
+    interp: ["temperatura", "calor", "energía", "cuerpo"],
+    decision: ["temperatura", "hidratación", "reposo", "síntomas", "riesgo", "vigilar"]
+  },
+  {
+    id: "hipotermia",
+    nombre: "Hipotermia",
+    enunciado: "Una persona pierde calor al ambiente, baja su temperatura y presenta disminución funcional.",
+    sistemaKeywords: ["cuerpo", "persona", "paciente"],
+    tipoEnergia: "pérdida de calor",
+    ecuacion: "Q = m·c·ΔT",
+    opcionesQuePasa: ["Pierde calor", "Gana energía térmica", "Hace trabajo mecánico"],
+    opcionesFlujo: ["Energía sale del cuerpo al ambiente", "Energía entra desde el ambiente", "No hay flujo"],
+    opcionesEnergia: ["Calor", "Trabajo vertical", "Eficiencia"],
+    opcionesEcuacion: ["Q = m·c·ΔT", "W = m·g·h", "η = W/E"],
+    correctas: [0, 0, 0, 0],
+    datos: [
+      { key: "m", label: "Masa corporal aproximada (kg)", default: 70 },
+      { key: "c", label: "Calor específico corporal aproximado (J/kg°C)", default: 3500 },
+      { key: "dT", label: "Cambio de temperatura (°C)", default: -2 }
+    ],
+    calcular: (d) => d.m * d.c * d.dT,
+    unidad: "J",
+    interp: ["pierde", "calor", "temperatura", "función"],
+    decision: ["abrigo", "calentar", "vigilar", "seguridad", "temperatura", "urgencia"]
+  },
+  {
+    id: "calor_extremo",
+    nombre: "Calor extremo",
+    enunciado: "Una persona está en un ambiente de calor extremo. Aumenta su temperatura, suda y siente fatiga sin hacer ejercicio.",
+    sistemaKeywords: ["cuerpo", "persona", "paciente"],
+    tipoEnergia: "intercambio térmico",
+    ecuacion: "Q = m·c·ΔT",
+    opcionesQuePasa: ["Aumenta temperatura y necesita disipar calor", "No hay intercambio energético", "Solo hay trabajo vertical"],
+    opcionesFlujo: ["Ambiente y metabolismo aumentan carga térmica", "Cuerpo sube energía potencial", "No hay transformación"],
+    opcionesEnergia: ["Calor", "Trabajo mecánico", "Eficiencia de marcha"],
+    opcionesEcuacion: ["Q = m·c·ΔT", "W = F·d", "η = W/E"],
+    correctas: [0, 0, 0, 0],
+    datos: [
+      { key: "m", label: "Masa corporal (kg)", default: 70 },
+      { key: "c", label: "Calor específico corporal (J/kg°C)", default: 3500 },
+      { key: "dT", label: "Aumento de temperatura (°C)", default: 1 }
+    ],
+    calcular: (d) => d.m * d.c * d.dT,
+    unidad: "J",
+    interp: ["calor", "temperatura", "sudor", "fatiga"],
+    decision: ["hidratación", "sombra", "descanso", "temperatura", "seguridad", "retirar"]
+  },
+  {
+    id: "frio_temblor",
+    nombre: "Frío y temblor",
+    enunciado: "Una persona expuesta al frío empieza a temblar. El temblor genera calor para mantener la temperatura corporal.",
+    sistemaKeywords: ["cuerpo", "persona", "músculo"],
+    tipoEnergia: "energía química a calor",
+    ecuacion: "ΔU ≈ E",
+    opcionesQuePasa: ["El músculo transforma energía química en calor", "No hay gasto energético", "Solo hay trabajo útil externo"],
+    opcionesFlujo: ["Energía química → movimiento pequeño + calor", "Calor externo → cuerpo", "Energía potencial → altura"],
+    opcionesEnergia: ["Disipación/calor", "Trabajo vertical", "Crioterapia"],
+    opcionesEcuacion: ["ΔU ≈ E", "W = m·g·h", "Q = m·c·ΔT"],
+    correctas: [0, 0, 0, 0],
+    datos: [
+      { key: "E", label: "Energía metabólica estimada (kJ)", default: 25 }
+    ],
+    calcular: (d) => d.E,
+    unidad: "kJ transformados",
+    interp: ["temblor", "calor", "energía", "temperatura"],
+    decision: ["abrigo", "calentar", "vigilar", "temperatura", "seguridad", "hipotermia"]
   },
   {
     id: "bano",
     nombre: "Baño terapéutico",
     enunciado: "El agua de un baño terapéutico baja de 38 °C a 35 °C.",
     sistemaKeywords: ["agua", "baño"],
-    correctaQuePasa: "pierde calor",
-    correctaFlujo: "sale energía",
     tipoEnergia: "calor",
     ecuacion: "Q = m·c·ΔT",
     opcionesQuePasa: ["Pierde calor", "Gana altura", "Hace trabajo"],
@@ -102,8 +221,6 @@ const casos = [
     nombre: "Subida de escalón",
     enunciado: "Un paciente de 70 kg sube un escalón de 0.20 m.",
     sistemaKeywords: ["cuerpo", "paciente"],
-    correctaQuePasa: "aumenta altura",
-    correctaFlujo: "energía mecánica",
     tipoEnergia: "trabajo",
     ecuacion: "W = m·g·h",
     opcionesQuePasa: ["Aumenta altura", "Aumenta temperatura", "No hay cambio"],
@@ -122,12 +239,32 @@ const casos = [
     decision: ["altura", "apoyo", "equilibrio", "fatiga", "dolor", "progresión"]
   },
   {
+    id: "descenso_escalon",
+    nombre: "Descenso controlado de escalón",
+    enunciado: "El paciente baja lentamente de un escalón durante un ejercicio de control motor.",
+    sistemaKeywords: ["cuerpo", "paciente"],
+    tipoEnergia: "energía potencial que disminuye",
+    ecuacion: "ΔEp = m·g·h",
+    opcionesQuePasa: ["Disminuye energía potencial y se controla el movimiento", "Aumenta la temperatura del agua", "No hay gasto energético"],
+    opcionesFlujo: ["Energía potencial → control muscular + calor", "Calor externo → cuerpo", "No hay transformación"],
+    opcionesEnergia: ["Trabajo de control", "Calor por compresa", "Reposo"],
+    opcionesEcuacion: ["ΔEp = m·g·h", "Q = m·c·ΔT", "η = W/E"],
+    correctas: [0, 0, 0, 0],
+    datos: [
+      { key: "m", label: "Masa corporal (kg)", default: 70 },
+      { key: "g", label: "Gravedad (m/s²)", default: 9.8 },
+      { key: "h", label: "Altura descendida (m)", default: 0.2 }
+    ],
+    calcular: (d) => d.m * d.g * d.h,
+    unidad: "J controlados/disipados",
+    interp: ["energía", "potencial", "control", "calor"],
+    decision: ["apoyo", "velocidad", "rodilla", "equilibrio", "dolor", "seguridad"]
+  },
+  {
     id: "isometrico",
     nombre: "Contracción isométrica",
     enunciado: "Un paciente sostiene una pesa sin movimiento visible. Consume 15 kJ.",
     sistemaKeywords: ["músculo", "paciente"],
-    correctaQuePasa: "gasto sin movimiento",
-    correctaFlujo: "calor interno",
     tipoEnergia: "disipación",
     ecuacion: "W ≈ 0",
     opcionesQuePasa: ["No pasa nada", "Hay gasto sin movimiento", "Solo sube altura"],
@@ -146,8 +283,6 @@ const casos = [
     nombre: "Empujar una pared",
     enunciado: "El paciente empuja una pared con fuerza, pero la pared no se mueve.",
     sistemaKeywords: ["pared", "paciente"],
-    correctaQuePasa: "no hay desplazamiento",
-    correctaFlujo: "gasto interno",
     tipoEnergia: "trabajo nulo",
     ecuacion: "W = F·d",
     opcionesQuePasa: ["No hay desplazamiento", "La pared se eleva", "Cambia temperatura del agua"],
@@ -169,8 +304,6 @@ const casos = [
     nombre: "Respiración profunda",
     enunciado: "El paciente realiza respiración profunda controlada.",
     sistemaKeywords: ["respiratorio", "tórax", "pulmones"],
-    correctaQuePasa: "trabajo interno",
-    correctaFlujo: "movimiento interno",
     tipoEnergia: "trabajo interno",
     ecuacion: "W = P·ΔV",
     opcionesQuePasa: ["Trabajo interno", "No ocurre trabajo", "Sube el centro de masa"],
@@ -186,9 +319,92 @@ const casos = [
     unidad: "J",
     interp: ["trabajo", "respiración", "presión", "volumen"],
     decision: ["respiración", "fatiga", "pausa", "síntomas", "control", "intensidad"]
+  },
+  {
+    id: "pistola",
+    nombre: "Pistola de percusión muscular",
+    enunciado: "Un paciente recibe terapia con una pistola de masaje que aplica impactos repetitivos sobre el músculo.",
+    sistemaKeywords: ["músculo", "paciente"],
+    tipoEnergia: "energía mecánica a calor",
+    ecuacion: "E = P·t",
+    opcionesQuePasa: ["La energía mecánica se transforma parcialmente en calor", "No hay transferencia de energía", "Solo hay reposo"],
+    opcionesFlujo: ["Dispositivo → músculo", "Músculo → hielo", "No fluye energía"],
+    opcionesEnergia: ["Energía mecánica", "Trabajo vertical", "Eficiencia de marcha"],
+    opcionesEcuacion: ["E = P·t", "W = m·g·h", "η = W/E"],
+    correctas: [0, 0, 0, 0],
+    datos: [
+      { key: "P", label: "Potencia aproximada (W)", default: 20 },
+      { key: "t", label: "Tiempo de aplicación (s)", default: 60 }
+    ],
+    calcular: (d) => d.P * d.t,
+    unidad: "J",
+    interp: ["energía", "mecánica", "calor", "músculo"],
+    decision: ["intensidad", "tiempo", "dolor", "zona", "seguridad", "tolerancia"]
+  },
+  {
+    id: "estiramiento_pasivo",
+    nombre: "Estiramiento pasivo asistido",
+    enunciado: "El fisioterapeuta moviliza la pierna del paciente sin que este haga esfuerzo activo.",
+    sistemaKeywords: ["pierna", "tejido", "paciente"],
+    tipoEnergia: "trabajo externo",
+    ecuacion: "W = F·d",
+    opcionesQuePasa: ["El terapeuta realiza trabajo sobre el segmento", "El paciente no recibe energía", "Solo hay calor externo"],
+    opcionesFlujo: ["Terapeuta → segmento corporal", "Tejido → ambiente frío", "No hay transformación"],
+    opcionesEnergia: ["Trabajo externo", "Crioterapia", "Eficiencia"],
+    opcionesEcuacion: ["W = F·d", "Q = m·c·ΔT", "η = W/E"],
+    correctas: [0, 0, 0, 0],
+    datos: [
+      { key: "F", label: "Fuerza aplicada (N)", default: 40 },
+      { key: "d", label: "Desplazamiento (m)", default: 0.25 }
+    ],
+    calcular: (d) => d.F * d.d,
+    unidad: "J",
+    interp: ["trabajo", "fuerza", "desplazamiento", "tejido"],
+    decision: ["dolor", "rango", "progresión", "seguridad", "control", "tolerancia"]
+  },
+  {
+    id: "bicicleta_resistencia",
+    nombre: "Bicicleta con resistencia alta",
+    enunciado: "El paciente pedalea en bicicleta estática con alta resistencia y genera fatiga rápidamente.",
+    sistemaKeywords: ["cuerpo", "paciente"],
+    tipoEnergia: "eficiencia",
+    ecuacion: "η = W/E",
+    opcionesQuePasa: ["Aumenta el trabajo mecánico y el calor", "No hay gasto energético", "Solo hay reposo"],
+    opcionesFlujo: ["Energía metabólica → trabajo + calor", "Calor externo → bicicleta", "No hay flujo"],
+    opcionesEnergia: ["Eficiencia", "Crioterapia", "Trabajo respiratorio"],
+    opcionesEcuacion: ["η = W/E", "Q = m·c·ΔT", "W = P·ΔV"],
+    correctas: [0, 0, 0, 0],
+    datos: [
+      { key: "W", label: "Trabajo útil (kJ)", default: 50 },
+      { key: "E", label: "Energía total (kJ)", default: 180 }
+    ],
+    calcular: (d) => (d.W / d.E) * 100,
+    unidad: "%",
+    interp: ["eficiencia", "trabajo", "energía", "fatiga"],
+    decision: ["resistencia", "fatiga", "descanso", "intensidad", "tiempo", "progresión"]
+  },
+  {
+    id: "electroestimulacion",
+    nombre: "Electroestimulación muscular",
+    enunciado: "Un equipo envía impulsos eléctricos que generan contracción muscular involuntaria.",
+    sistemaKeywords: ["músculo", "paciente"],
+    tipoEnergia: "energía eléctrica a contracción",
+    ecuacion: "E = P·t",
+    opcionesQuePasa: ["Energía eléctrica entra al músculo y genera contracción", "No hay energía externa", "Solo hay altura"],
+    opcionesFlujo: ["Equipo → músculo", "Músculo → hielo", "No fluye energía"],
+    opcionesEnergia: ["Energía eléctrica", "Trabajo vertical", "Baño terapéutico"],
+    opcionesEcuacion: ["E = P·t", "W = m·g·h", "Q = m·c·ΔT"],
+    correctas: [0, 0, 0, 0],
+    datos: [
+      { key: "P", label: "Potencia estimada (W)", default: 5 },
+      { key: "t", label: "Tiempo (s)", default: 120 }
+    ],
+    calcular: (d) => d.P * d.t,
+    unidad: "J",
+    interp: ["energía", "eléctrica", "contracción", "calor"],
+    decision: ["intensidad", "piel", "dolor", "contraindicación", "seguridad", "respuesta"]
   }
 ];
-
 function evaluarTexto(texto, palabras, minimo = 45) {
   const t = texto.toLowerCase();
   const encontradas = palabras.filter((p) => t.includes(p));
@@ -301,6 +517,11 @@ export default function App() {
       <Progress pantalla={pantalla} />
 
       <div className="card">
+{pantalla > 0 && (
+  <button className="secondary" onClick={() => setPantalla(0)}>
+    ← Volver al menú inicial
+  </button>
+)}
         {pantalla === 0 && (
           <>
             <h2>Selecciona un caso</h2>
