@@ -1,6 +1,46 @@
 import { useState } from "react";
 import "./App.css";
 
+const [intentosComprender, setIntentosComprender] = useState(0);
+const [intentosModelar, setIntentosModelar] = useState(0);
+
+const [pantalla, setPantalla] = useState(0);
+const [caso, setCaso] = useState(null);
+
+const [intentosComprender, setIntentosComprender] = useState(0);
+const [intentosModelar, setIntentosModelar] = useState(0);
+
+const GOOGLE_SCRIPT_URL = https://script.google.com/macros/s/AKfycbxZPtniA1KY93mfau_ZUYthk_FFtP5xxfmf4g7YNfd6V2ILYDySuCpHOF2_RI3z0j7n/execa;
+
+function generarCodigoEstudiante() {
+  const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const numeros = "0123456789";
+
+  let codigo = "FT-";
+  for (let i = 0; i < 3; i++) {
+    codigo += letras[Math.floor(Math.random() * letras.length)];
+  }
+  codigo += "-";
+  for (let i = 0; i < 4; i++) {
+    codigo += numeros[Math.floor(Math.random() * numeros.length)];
+  }
+
+  return codigo;
+}
+
+async function enviarRegistroGoogleSheets(registro) {
+  const respuesta = await fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(registro)
+  });
+
+  return respuesta;
+}
+
 const casos = [
   {
     id: "caminar_bus",
@@ -429,6 +469,10 @@ function Progress({ pantalla }) {
 }
 
 export default function App() {
+  const [nombreEstudiante, setNombreEstudiante] = useState("");
+  const [codigoEstudiante, setCodigoEstudiante] = useState(generarCodigoEstudiante());
+  const [sesionIniciada, setSesionIniciada] = useState(false);
+  const [enviando, setEnviando] = useState(false);
   const [pantalla, setPantalla] = useState(0);
   const [caso, setCaso] = useState(null);
   const [sistema, setSistema] = useState("");
@@ -444,6 +488,8 @@ export default function App() {
   const [feedback, setFeedback] = useState("");
   const [evalInterpretacion, setEvalInterpretacion] = useState(null);
   const [evalDecision, setEvalDecision] = useState(null);
+
+
 
   const iniciarCaso = (c) => {
     setCaso(c);
@@ -463,32 +509,40 @@ export default function App() {
     c.datos.forEach((d) => (valores[d.key] = d.default));
     setDatos(valores);
     setPantalla(1);
+setIntentosComprender(0);
+setIntentosModelar(0);
   };
 
-  const revisarComprender = () => {
-    const sistemaOk = caso.sistemaKeywords.some((k) => sistema.toLowerCase().includes(k));
-    const queOk = quePasa === caso.correctas[0];
-    const flujoOk = flujo === caso.correctas[1];
+const revisarComprender = () => {
+  setIntentosComprender(intentosComprender + 1);
 
-    if (sistemaOk && queOk && flujoOk) {
-      setFeedback("");
-      setPantalla(2);
-    } else {
-      setFeedback("Revisa: debes identificar el sistema, qué ocurre y cómo fluye la energía antes de modelar.");
-    }
-  };
+  const sistemaOk = caso.sistemaKeywords.some((k) =>
+    sistema.toLowerCase().includes(k)
+  );
+  const queOk = quePasa === caso.correctas[0];
+  const flujoOk = flujo === caso.correctas[1];
+
+  if (sistemaOk && queOk && flujoOk) {
+    setFeedback("");
+    setPantalla(2);
+  } else {
+    setFeedback("Revisa: debes identificar el sistema, qué ocurre y cómo fluye la energía antes de modelar.");
+  }
+};
 
   const revisarModelar = () => {
-    const energiaOk = tipoEnergia === caso.correctas[2];
-    const ecuacionOk = ecuacion === caso.correctas[3];
+  setIntentosModelar(intentosModelar + 1);
 
-    if (energiaOk && ecuacionOk) {
-      setFeedback("");
-      setPantalla(3);
-    } else {
-      setFeedback(`Revisa el modelo: para este caso el tipo de energía esperado es "${caso.tipoEnergia}" y la ecuación es ${caso.ecuacion}.`);
-    }
-  };
+  const energiaOk = tipoEnergia === caso.correctas[2];
+  const ecuacionOk = ecuacion === caso.correctas[3];
+
+  if (energiaOk && ecuacionOk) {
+    setFeedback("");
+    setPantalla(3);
+  } else {
+    setFeedback(`Revisa el modelo: para este caso el tipo de energía esperado es "${caso.tipoEnergia}" y la ecuación es ${caso.ecuacion}.`);
+  }
+};
 
   const calcular = () => {
     setResultado(caso.calcular(datos));
@@ -510,6 +564,47 @@ export default function App() {
   return (
     <div className="app">
       <div className="hero">
+{!sesionIniciada && (
+  <div className="card">
+    <h2>Inicio de sesión de estudio</h2>
+
+    <p>
+      Esta herramienta registrará tu nombre, código, casos revisados,
+      intentos y respuestas para seguimiento académico del curso.
+    </p>
+
+    <label className="inputGroup">
+      Nombre completo
+      <input
+        value={nombreEstudiante}
+        onChange={(e) => setNombreEstudiante(e.target.value)}
+        placeholder="Escribe tu nombre completo"
+      />
+    </label>
+
+    <div className="result">
+      Código: {codigoEstudiante}
+    </div>
+
+    <button
+      className="primary"
+      disabled={nombreEstudiante.trim().length < 3}
+      onClick={() => setSesionIniciada(true)}
+    >
+      Iniciar actividad
+    </button>
+  </div>
+)}
+
+{sesionIniciada && (
+  <>
+    <Progress pantalla={pantalla} />
+
+    <div className="card">
+      {/* aquí va todo lo que ya tienes */}
+    </div>
+  </>
+)}
         <h1>Simulador de Termodinámica en Fisioterapia</h1>
         <p>Comprender → Modelar → Calcular → Interpretar → Decidir</p>
       </div>
@@ -658,7 +753,37 @@ export default function App() {
               onChange={(e) => setReflexion(e.target.value)}
               placeholder="¿Qué cambió en tu forma de analizar el caso?"
             />
+<button
+  className="primary"
+  disabled={enviando || reflexion.trim().length < 10}
+  onClick={async () => {
+    setEnviando(true);
 
+    const registro = {
+      nombre: nombreEstudiante,
+      codigo: codigoEstudiante,
+      caso: caso.nombre,
+      intentos_comprender: intentosComprender,
+      intentos_modelar: intentosModelar,
+      resultado: Number(resultado).toFixed(2),
+      unidad: caso.unidad,
+      interpretacion,
+      decision,
+      reflexion
+    };
+
+    try {
+      await enviarRegistroGoogleSheets(registro);
+      alert("Registro enviado correctamente.");
+    } catch (error) {
+      alert("Hubo un problema enviando el registro.");
+    }
+
+    setEnviando(false);
+  }}
+>
+  {enviando ? "Enviando..." : "Enviar registro al docente"}
+</button>
             <button className="primary" onClick={() => setPantalla(0)}>Volver al inicio</button>
           </>
         )}
