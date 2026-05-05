@@ -551,6 +551,86 @@ const casos = [
     interp: ["energía", "eléctrica", "contracción", "calor"],
     decision: ["intensidad", "piel", "dolor", "contraindicación", "seguridad", "respuesta"],
   },
+{
+  id: "escalador",
+  nombre: "Escalada en muro vertical",
+  enunciado: "Un escalador asciende por un muro vertical durante varios minutos. A medida que sube, utiliza principalmente brazos y piernas para elevar su cuerpo contra la gravedad. Con el tiempo, presenta fatiga muscular en antebrazos y aumento de la respiración.",
+  sistemaKeywords: ["cuerpo", "escalador", "persona"],
+  tipoEnergia: "trabajo",
+  ecuacion: "W = m·g·h",
+  opcionesQuePasa: [
+    "El cuerpo realiza trabajo contra la gravedad y se fatiga",
+    "No hay gasto energético",
+    "Solo hay aumento de temperatura externa"
+  ],
+  opcionesFlujo: [
+    "Energía química → trabajo mecánico + calor",
+    "Calor externo → cuerpo",
+    "No hay flujo de energía"
+  ],
+  opcionesEnergia: [
+    "Trabajo mecánico",
+    "Crioterapia",
+    "Reposo"
+  ],
+  opcionesEcuacion: [
+    "W = m·g·h",
+    "Q = m·c·ΔT",
+    "η = W/E"
+  ],
+  correctas: [0, 0, 0, 0],
+  datos: [
+    { key: "m", label: "Masa del escalador (kg)", default: 70 },
+    { key: "g", label: "Gravedad (m/s²)", default: 9.8 },
+    { key: "h", label: "Altura alcanzada (m)", default: 5 }
+  ],
+  calcular: (d) => d.m * d.g * d.h,
+  unidad: "J",
+  interp: ["trabajo", "altura", "energía", "fatiga"],
+  decision: ["fatiga", "pausa", "técnica", "brazos", "piernas", "seguridad"]
+},
+
+{
+  id: "escalador_vertical",
+  nombre: "Escalada en muro vertical",
+  enunciado: "Un escalador asciende por un muro vertical durante varios minutos. A medida que sube, utiliza principalmente brazos y piernas para elevar su cuerpo contra la gravedad. Con el tiempo, presenta fatiga muscular en antebrazos y aumento de la respiración.",
+  sistemaKeywords: ["cuerpo", "escalador", "persona"],
+  tipoEnergia: "trabajo mecánico",
+  ecuacion: "W = m·g·h",
+  opcionesQuePasa: [
+    "El cuerpo realiza trabajo contra la gravedad y se genera fatiga",
+    "No hay gasto energético significativo",
+    "Solo hay aumento de temperatura externa sin trabajo mecánico"
+  ],
+  opcionesFlujo: [
+    "Energía química → trabajo mecánico + calor",
+    "Calor externo → cuerpo",
+    "No hay flujo de energía"
+  ],
+  opcionesEnergia: [
+    "Trabajo mecánico contra la gravedad",
+    "Crioterapia",
+    "Reposo"
+  ],
+  opcionesEcuacion: [
+    "W = m·g·h",
+    "Q = m·c·ΔT",
+    "η = W/E"
+  ],
+  correctas: [0, 0, 0, 0],
+  datos: [
+    { key: "m", label: "Masa del escalador (kg)", default: 70 },
+    { key: "g", label: "Gravedad (m/s²)", default: 9.8 },
+    { key: "h", label: "Altura alcanzada (m)", default: 5 }
+  ],
+  calcular: (d) => d.m * d.g * d.h,
+  unidad: "J",
+  interp: ["trabajo", "energía", "altura", "fatiga"],
+  decision: ["fatiga", "pausas", "técnica", "brazos", "piernas", "seguridad"]
+}
+
+
+
 ];
 
 function evaluarTexto(texto, palabras, minimo = 45) {
